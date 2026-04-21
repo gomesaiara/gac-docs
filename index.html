@@ -1,25 +1,1007 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GAC Docs — Client Documentation</title>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GAC Continuity — Client Documentation</title>
 <link rel="icon" type="image/png" href="favicon.png"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3rem; -webkit-font-smoothing: antialiased; }
-    .tag { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C9A84C; margin-bottom: 1.5rem; }
-    h1 { font-family: 'Inter', sans-serif; font-size: clamp(1.8rem, 3.5vw, 3rem); font-weight: 700; text-align: center; max-width: 600px; line-height: 1.2; margin-bottom: 1.5rem; }
-    p { color: #999; text-align: center; max-width: 480px; line-height: 1.75; margin-bottom: 2.5rem; }
-    .badge { background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3); color: #C9A84C; font-size: 0.8rem; font-weight: 500; padding: 0.5rem 1.25rem; border-radius: 4px; }
-  </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+:root{
+  --bg:#09090b;
+  --sidebar-bg:#0d0d10;
+  --border:#1e1e24;
+  --blue:#0055ff;
+  --white:#ffffff;
+  --text:#d4d4d8;
+  --text-dim:#71717a;
+  --text-bright:#fafafa;
+  --accent-bg:rgba(0,85,255,0.08);
+  --sidebar-w:248px;
+  --right-w:196px;
+  --topbar-h:52px;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+
+/* ── TOPBAR ── */
+.topbar{position:fixed;top:0;left:0;right:0;height:var(--topbar-h);z-index:100;background:var(--sidebar-bg);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 0;}
+.topbar-left{display:flex;align-items:center;width:var(--sidebar-w);padding:0 20px;border-right:1px solid var(--border);height:100%;}
+.topbar-left img{height:22px;width:auto;}
+.topbar-right{display:flex;align-items:center;gap:16px;}
+.topbar-label{font-size:11px;font-weight:600;color:var(--text-dim);letter-spacing:0.1em;text-transform:uppercase;}
+.topbar-version{font-size:11px;font-weight:500;color:var(--text-dim);background:var(--border);padding:2px 10px;border-radius:20px;}
+.topbar-link{font-size:12px;font-weight:500;color:var(--text-dim);text-decoration:none;transition:color .15s;}
+.topbar-link:hover{color:var(--white);}
+
+/* ── SIDEBAR LEFT ── */
+.sidebar{position:fixed;top:var(--topbar-h);left:0;width:var(--sidebar-w);height:calc(100vh - var(--topbar-h));overflow-y:auto;background:var(--sidebar-bg);border-right:1px solid var(--border);padding:24px 0 48px;}
+.sidebar::-webkit-scrollbar{width:0;}
+.sb-section{margin-bottom:24px;}
+.sb-section-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-dim);padding:0 20px;margin-bottom:6px;}
+.sb-link{display:block;padding:6px 20px;font-size:13px;font-weight:400;color:var(--text-dim);text-decoration:none;cursor:pointer;transition:color .12s,background .12s;border-left:2px solid transparent;margin-left:0;}
+.sb-link:hover{color:var(--text-bright);background:rgba(255,255,255,0.03);}
+.sb-link.active{color:var(--white);font-weight:500;border-left-color:var(--blue);background:var(--accent-bg);}
+.sb-divider{height:1px;background:var(--border);margin:16px 20px;}
+
+/* ── MAIN CONTENT ── */
+.main{margin-left:var(--sidebar-w);margin-right:var(--right-w);padding-top:var(--topbar-h);}
+.content{max-width:720px;padding:56px 48px 96px;}
+
+/* ── HERO ── */
+.hero-block{margin-bottom:56px;}
+.hero-tag{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue);margin-bottom:20px;}
+.hero-title{font-size:clamp(36px,5vw,60px);font-weight:900;letter-spacing:-0.04em;line-height:1;color:var(--white);margin-bottom:16px;}
+.hero-sub{font-size:16px;color:var(--text-dim);line-height:1.6;max-width:520px;}
+
+/* ── CONTENT TYPOGRAPHY ── */
+.content h1{font-size:32px;font-weight:800;letter-spacing:-0.03em;color:var(--white);margin-bottom:16px;margin-top:48px;line-height:1.15;}
+.content h1:first-child{margin-top:0;}
+.content h2{font-size:20px;font-weight:700;letter-spacing:-0.02em;color:var(--white);margin-bottom:12px;margin-top:40px;padding-top:40px;border-top:1px solid var(--border);}
+.content h3{font-size:15px;font-weight:600;color:var(--text-bright);margin-bottom:8px;margin-top:28px;}
+.content p{font-size:15px;color:var(--text);line-height:1.8;margin-bottom:16px;}
+.content ul,.content ol{margin-bottom:16px;padding-left:0;list-style:none;}
+.content ul li,.content ol li{font-size:15px;color:var(--text);line-height:1.75;padding:4px 0 4px 20px;position:relative;}
+.content ul li::before{content:'';position:absolute;left:0;top:13px;width:6px;height:1px;background:var(--blue);}
+.content ol{counter-reset:li;}
+.content ol li{counter-increment:li;}
+.content ol li::before{content:counter(li)'.';position:absolute;left:0;top:4px;font-size:12px;font-weight:700;color:var(--blue);}
+.content strong{color:var(--white);font-weight:600;}
+.content a{color:var(--blue);text-decoration:none;}
+.content a:hover{text-decoration:underline;}
+.content code{font-family:monospace;font-size:13px;background:#161618;color:#a5b4fc;padding:2px 8px;border-radius:4px;border:1px solid var(--border);}
+
+/* ── CALLOUT ── */
+.callout{background:var(--accent-bg);border:1px solid rgba(0,85,255,0.2);border-left:3px solid var(--blue);padding:16px 20px;margin:20px 0;}
+.callout.warn{background:rgba(245,158,11,0.06);border-color:rgba(245,158,11,0.25);border-left-color:#f59e0b;}
+.callout p{margin:0;font-size:14px;}
+.callout-label{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue);margin-bottom:6px;}
+.callout.warn .callout-label{color:#f59e0b;}
+
+/* ── TABLE ── */
+.content table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px;}
+.content th{text-align:left;padding:10px 14px;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-dim);border-bottom:1px solid var(--border);background:#111114;}
+.content td{padding:12px 14px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top;}
+.content tr:last-child td{border-bottom:none;}
+
+/* ── STEPS ── */
+.steps{margin:24px 0;}
+.step{display:flex;gap:16px;margin-bottom:20px;align-items:flex-start;}
+.step-num{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--blue);color:var(--white);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.step-body{flex:1;}
+.step-title{font-size:14px;font-weight:600;color:var(--white);margin-bottom:4px;}
+.step-desc{font-size:14px;color:var(--text);line-height:1.65;}
+
+/* ── CARD GRID ── */
+.card-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin:24px 0;}
+.doc-card{background:var(--bg);padding:24px;cursor:pointer;transition:background .15s;}
+.doc-card:hover{background:#111114;}
+.dc-icon{font-size:20px;margin-bottom:10px;}
+.dc-title{font-size:14px;font-weight:600;color:var(--white);margin-bottom:4px;}
+.dc-desc{font-size:13px;color:var(--text-dim);line-height:1.6;}
+
+/* ── SERVICE CARD ── */
+.svc-card{border:1px solid var(--border);padding:24px;margin-bottom:12px;transition:border-color .15s;}
+.svc-card:hover{border-color:var(--blue);}
+.svc-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;}
+.svc-name{font-size:16px;font-weight:700;color:var(--white);}
+.svc-price{font-size:13px;font-weight:600;color:var(--blue);}
+.svc-desc{font-size:14px;color:var(--text);line-height:1.7;}
+
+/* ── BADGE ── */
+.badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-bottom:8px;}
+.badge-blue{background:rgba(0,85,255,0.15);color:var(--blue);border:1px solid rgba(0,85,255,0.3);}
+.badge-green{background:rgba(34,197,94,0.1);color:#22c55e;border:1px solid rgba(34,197,94,0.25);}
+.badge-amber{background:rgba(245,158,11,0.1);color:#f59e0b;border:1px solid rgba(245,158,11,0.25);}
+
+/* ── PAGE NAV ── */
+.page-nav{display:flex;justify-content:space-between;margin-top:64px;padding-top:32px;border-top:1px solid var(--border);}
+.pn-btn{display:flex;flex-direction:column;gap:4px;cursor:pointer;text-decoration:none;max-width:240px;}
+.pn-btn.next{align-items:flex-end;}
+.pn-label{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-dim);}
+.pn-title{font-size:14px;font-weight:600;color:var(--white);transition:color .15s;}
+.pn-btn:hover .pn-title{color:var(--blue);}
+
+/* ── SIDEBAR RIGHT ── */
+.sidebar-right{position:fixed;top:var(--topbar-h);right:0;width:var(--right-w);height:calc(100vh - var(--topbar-h));padding:40px 20px;overflow-y:auto;}
+.sidebar-right::-webkit-scrollbar{width:0;}
+.otp-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-dim);margin-bottom:12px;}
+.otp-link{display:block;font-size:12px;color:var(--text-dim);text-decoration:none;padding:4px 0;border-left:1px solid var(--border);padding-left:12px;margin-bottom:2px;transition:color .12s,border-color .12s;cursor:pointer;}
+.otp-link:hover{color:var(--white);border-left-color:var(--blue);}
+.otp-link.active{color:var(--blue);border-left-color:var(--blue);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){.sidebar-right{display:none;}.main{margin-right:0;}}
+@media(max-width:768px){.sidebar{display:none;}.main{margin-left:0;}.content{padding:32px 24px 64px;}}
+</style>
 </head>
 <body>
-  <div class="tag">GAC Docs · Client Documentation Portal</div>
-  <h1>Documentation Portal</h1>
-  <p>Client documentation, SOPs, HSSE frameworks and deployment guides. For access, please contact your GAC account manager or visit accounts.gomesaiara.com.</p>
-  <div class="badge">docs.gomesaiara.com</div>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-left">
+    <img src="logo_white.png" alt="GAC Continuity"/>
+  </div>
+  <div class="topbar-right">
+    <span class="topbar-label">Client Documentation</span>
+    <span class="topbar-version">v1.0 · 2026</span>
+    <a href="https://accounts.gomesaiara.com" target="_blank" class="topbar-link">Client Portal →</a>
+  </div>
+</header>
+
+<!-- SIDEBAR LEFT -->
+<nav class="sidebar" id="sidebar">
+  <div class="sb-section">
+    <div class="sb-section-label">Getting Started</div>
+    <a class="sb-link active" onclick="nav('welcome')">Welcome to GAC</a>
+    <a class="sb-link" onclick="nav('how-gac-works')">How GAC Works</a>
+    <a class="sb-link" onclick="nav('client-area')">Your Client Area</a>
+    <a class="sb-link" onclick="nav('account-manager')">Your Account Manager</a>
+    <a class="sb-link" onclick="nav('first-deployment')">First Deployment Checklist</a>
+  </div>
+  <div class="sb-divider"></div>
+  <div class="sb-section">
+    <div class="sb-section-label">Our Services</div>
+    <a class="sb-link" onclick="nav('services-overview')">Service Overview</a>
+    <a class="sb-link" onclick="nav('gac-technical')">GAC Technical</a>
+    <a class="sb-link" onclick="nav('gac-lead')">GAC Lead</a>
+    <a class="sb-link" onclick="nav('gac-executive')">GAC Executive</a>
+    <a class="sb-link" onclick="nav('gac-unit')">GAC Unit</a>
+    <a class="sb-link" onclick="nav('add-ons')">Add-on Services</a>
+    <a class="sb-link" onclick="nav('core-ensemble')">CORE Ensemble</a>
+  </div>
+  <div class="sb-divider"></div>
+  <div class="sb-section">
+    <div class="sb-section-label">Operations</div>
+    <a class="sb-link" onclick="nav('control-centre')">The Control Centre</a>
+    <a class="sb-link" onclick="nav('your-deployment')">Your Deployment</a>
+    <a class="sb-link" onclick="nav('welcome-pack')">Welcome Pack</a>
+    <a class="sb-link" onclick="nav('emergency')">Emergency Contacts</a>
+  </div>
+  <div class="sb-divider"></div>
+  <div class="sb-section">
+    <div class="sb-section-label">Legal & Compliance</div>
+    <a class="sb-link" onclick="nav('hsse')">HSSE Standards</a>
+    <a class="sb-link" onclick="nav('anti-bribery')">Anti-Bribery Policy</a>
+    <a class="sb-link" onclick="nav('data-protection')">Data Protection</a>
+  </div>
+  <div class="sb-divider"></div>
+  <div class="sb-section">
+    <div class="sb-section-label">Billing & Payments</div>
+    <a class="sb-link" onclick="nav('payment-terms')">Payment Terms</a>
+    <a class="sb-link" onclick="nav('reimbursables')">Reimbursables & Fees</a>
+    <a class="sb-link" onclick="nav('invoicing')">Invoicing Process</a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="content" id="content"></div>
+</main>
+
+<!-- SIDEBAR RIGHT -->
+<aside class="sidebar-right">
+  <div class="otp-label">On this page</div>
+  <div id="otpLinks"></div>
+</aside>
+
+<script>
+const PAGES = {
+
+'welcome': {
+  title: 'Welcome to GAC Continuity',
+  section: 'Getting Started',
+  anchors: ['Overview','What We Do','Who We Serve','Using This Documentation'],
+  next: {id:'how-gac-works', label:'How GAC Works'},
+  content: `
+    <div class="hero-block">
+      <div class="hero-tag">Getting Started</div>
+      <h1 class="hero-title">GAC<br/>CONTINUITY</h1>
+      <p class="hero-sub">Client documentation — everything you need to deploy, manage and scale your technical workforce in Angola.</p>
+    </div>
+    <h2 id="Overview">Overview</h2>
+    <p>GAC Continuity is an operational services company specialising in the deployment, mobility and continuity management of critical workforce for Oil &amp; Gas and infrastructure projects in Angola.</p>
+    <p>This documentation covers everything your team needs to know — from requesting your first deployment to managing ongoing operations across multiple rotations.</p>
+    <div class="callout"><div class="callout-label">Quick start</div><p>If you need to deploy a specialist urgently, go directly to <strong>GAC Technical</strong> in Our Services, or contact your Account Manager at <strong>rrhh@gomesaiara.com</strong>.</p></div>
+    <h2 id="What We Do">What We Do</h2>
+    <p>GAC operates on a single principle: your specialists arrive at the field operational, ready to work, from day one. We manage everything between the airport and the worksite.</p>
+    <div class="card-grid">
+      <div class="doc-card"><div class="dc-icon">✈️</div><div class="dc-title">Mobility</div><div class="dc-desc">Airport reception, VIP transfers, inter-provincial transport across Angola.</div></div>
+      <div class="doc-card"><div class="dc-icon">📋</div><div class="dc-title">Compliance</div><div class="dc-desc">Work visas, permits, SME liaison and full documentation management.</div></div>
+      <div class="doc-card"><div class="dc-icon">🛰️</div><div class="dc-title">Control</div><div class="dc-desc">24/7 GPS tracking, incident response and real-time CCG monitoring.</div></div>
+      <div class="doc-card"><div class="dc-icon">🏠</div><div class="dc-title">Habitability</div><div class="dc-desc">Vetted accommodation, Welcome Pack delivery and local logistics.</div></div>
+    </div>
+    <h2 id="Who We Serve">Who We Serve</h2>
+    <p>GAC works with engineering consultancies, EPC contractors, Oil &amp; Gas operators and infrastructure companies deploying technical personnel in Angola. Our clients operate across:</p>
+    <ul>
+      <li>Upstream Oil &amp; Gas — Soyo, Cabinda, offshore</li>
+      <li>LNG and petrochemical facilities</li>
+      <li>Infrastructure and civil engineering — Lobito Corridor</li>
+      <li>Mining and heavy industry</li>
+      <li>Corporate and executive operations — Luanda</li>
+    </ul>
+    <h2 id="Using This Documentation">Using This Documentation</h2>
+    <p>This portal is organised by topic. Use the sidebar to navigate between sections. If you are new to GAC, we recommend reading the sections in order — starting with <strong>How GAC Works</strong>.</p>
+    <p>For urgent operational matters, contact your Account Manager directly. For account access, visit <a href="https://accounts.gomesaiara.com" target="_blank">accounts.gomesaiara.com</a>.</p>`
+},
+
+'how-gac-works': {
+  title: 'How GAC Works',
+  section: 'Getting Started',
+  anchors: ['The GAC Framework','Service Activation','The Deployment Lifecycle','Your Team'],
+  prev: {id:'welcome', label:'Welcome to GAC'},
+  next: {id:'client-area', label:'Your Client Area'},
+  content: `
+    <h1>How GAC Works</h1>
+    <p>GAC operates as an integrated operational layer between your company and Angola. Rather than managing logistics, visas, transport and accommodation through multiple vendors, GAC consolidates everything into a single managed service under one contract and one point of contact.</p>
+    <h2 id="The GAC Framework">The GAC Framework</h2>
+    <p>The GAC service framework has three operational layers that run in parallel for every deployment:</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Compliance Layer</div><div class="step-desc">Before your specialist arrives, GAC manages the full documentation process — work visa application, SME registration, Ministry of Labour permits, and insurance coverage. Every professional enters Angola legally and fully documented.</div></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Mobility Layer</div><div class="step-desc">On arrival, your specialist is received by a GAC Senior Concierge at the airport, transferred in a tracked GAC vehicle, and delivered to their accommodation or worksite. All transfers are monitored in real time by the Control Centre.</div></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Continuity Layer</div><div class="step-desc">Throughout the rotation, GAC monitors the deployment — managing extensions, permit renewals, incident response, accommodation and departure logistics. When the rotation ends, GAC manages the departure and closes the deployment file.</div></div></div>
+    </div>
+    <h2 id="Service Activation">Service Activation</h2>
+    <p>To activate a GAC deployment, your team submits a <strong>Service Order (OS)</strong> through your Account Manager or via your client portal at <a href="https://accounts.gomesaiara.com" target="_blank">accounts.gomesaiara.com</a>. The Service Order captures:</p>
+    <ul>
+      <li>Professional profile — name, nationality, passport details</li>
+      <li>Deployment location and worksite</li>
+      <li>Arrival and estimated departure dates</li>
+      <li>Service level required (Technical, Lead, Executive or Unit)</li>
+      <li>Any special requirements or add-ons</li>
+    </ul>
+    <div class="callout warn"><div class="callout-label">Lead times</div><p>Standard deployments require <strong>5 business days</strong> minimum lead time for visa and documentation processing. For urgent deployments, see <strong>GAC Technical</strong> — our 72-hour emergency service.</p></div>
+    <h2 id="The Deployment Lifecycle">The Deployment Lifecycle</h2>
+    <table>
+      <tr><th>Phase</th><th>GAC action</th><th>Timeline</th></tr>
+      <tr><td><strong>Pre-arrival</strong></td><td>Visa application, documentation, accommodation booking, driver assignment</td><td>T-5 days</td></tr>
+      <tr><td><strong>Arrival</strong></td><td>Airport meet &amp; greet, Welcome Pack delivery, transfer to site</td><td>Day 0</td></tr>
+      <tr><td><strong>Active rotation</strong></td><td>24/7 CCG monitoring, incident support, add-on management</td><td>Ongoing</td></tr>
+      <tr><td><strong>Departure</strong></td><td>Transfer to airport, documentation closure, rotation report</td><td>Day N</td></tr>
+    </table>
+    <h2 id="Your Team">Your Team</h2>
+    <p>Every GAC client is assigned a dedicated Account Manager who is your single point of contact for all operational matters. Behind your Account Manager, a team of specialists supports your deployment:</p>
+    <ul>
+      <li><strong>Compliance &amp; Legal Coordinator</strong> — manages all visa and permit processes</li>
+      <li><strong>Senior Concierge</strong> — manages airport reception and arrival experience</li>
+      <li><strong>Field Operations Specialist</strong> — supports the professional on the ground</li>
+      <li><strong>Operations Controller</strong> — monitors your deployment 24/7 from the Control Centre</li>
+    </ul>`
+},
+
+'client-area': {
+  title: 'Your Client Area',
+  section: 'Getting Started',
+  anchors: ['Accessing Your Account','What You Will Find','Password Reset','Security'],
+  prev: {id:'how-gac-works', label:'How GAC Works'},
+  next: {id:'account-manager', label:'Your Account Manager'},
+  content: `
+    <h1>Your Client Area</h1>
+    <p>Your GAC client area is hosted at <a href="https://accounts.gomesaiara.com" target="_blank"><strong>accounts.gomesaiara.com</strong></a> — a dedicated portal where you can manage your deployments, access documents and review your account in real time.</p>
+    <div class="callout"><div class="callout-label">Access</div><p>Your login credentials are provided by your GAC Account Manager when your Master Services Agreement (MSA) is signed. If you have not received your credentials, contact <a href="mailto:rrhh@gomesaiara.com">rrhh@gomesaiara.com</a>.</p></div>
+    <h2 id="Accessing Your Account">Accessing Your Account</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Go to accounts.gomesaiara.com</div><div class="step-desc">Open your browser and navigate to <a href="https://accounts.gomesaiara.com" target="_blank">accounts.gomesaiara.com</a>.</div></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Enter your credentials</div><div class="step-desc">Use the email address and password provided by your Account Manager. Your username is your company email address.</div></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Access your dashboard</div><div class="step-desc">Your dashboard shows active deployments, pending documents and recent activity on your account.</div></div></div>
+    </div>
+    <h2 id="What You Will Find">What You Will Find</h2>
+    <table>
+      <tr><th>Section</th><th>What it contains</th></tr>
+      <tr><td><strong>Dashboard</strong></td><td>Live overview of active deployments, alerts and pending actions</td></tr>
+      <tr><td><strong>Deployments</strong></td><td>All current and historical deployment records, with status and documentation</td></tr>
+      <tr><td><strong>Documents</strong></td><td>Your MSA, Service Orders, visas, permits and rotation reports</td></tr>
+      <tr><td><strong>Invoices</strong></td><td>All invoices, payment status and billing history</td></tr>
+      <tr><td><strong>Contacts</strong></td><td>Your GAC team — Account Manager, Compliance Coordinator and CCG contact</td></tr>
+    </table>
+    <h2 id="Password Reset">Password Reset</h2>
+    <p>If you have forgotten your password:</p>
+    <ol>
+      <li>Go to <a href="https://accounts.gomesaiara.com" target="_blank">accounts.gomesaiara.com</a></li>
+      <li>Click <strong>Forgot password?</strong> below the login form</li>
+      <li>Enter your email address and click <strong>Send reset link</strong></li>
+      <li>Check your inbox for a reset email from GAC</li>
+    </ol>
+    <p>If you do not receive the reset email within 5 minutes, check your spam folder or contact your Account Manager directly.</p>
+    <h2 id="Security">Security</h2>
+    <p>Your GAC client account contains confidential deployment and personnel data. Please observe the following:</p>
+    <ul>
+      <li>Do not share your login credentials with anyone outside your organisation</li>
+      <li>Log out of the portal when using shared or public devices</li>
+      <li>Report any suspected unauthorised access immediately to <a href="mailto:rrhh@gomesaiara.com">rrhh@gomesaiara.com</a></li>
+    </ul>`
+},
+
+'account-manager': {
+  title: 'Your Account Manager',
+  section: 'Getting Started',
+  anchors: ['Your Point of Contact','Response Times','Escalation'],
+  prev: {id:'client-area', label:'Your Client Area'},
+  next: {id:'first-deployment', label:'First Deployment Checklist'},
+  content: `
+    <h1>Your Account Manager</h1>
+    <p>Every GAC client is assigned a dedicated Account Manager — your single, consistent point of contact for all operational, commercial and administrative matters.</p>
+    <h2 id="Your Point of Contact">Your Point of Contact</h2>
+    <p>Your Account Manager is responsible for:</p>
+    <ul>
+      <li>Processing and confirming all Service Orders</li>
+      <li>Coordinating with the Compliance team on visa and permit timelines</li>
+      <li>Providing deployment status updates and rotation reports</li>
+      <li>Managing billing, invoicing and payment queries</li>
+      <li>Escalating any operational incident to the GAC Control Centre</li>
+    </ul>
+    <div class="callout"><div class="callout-label">Primary contact</div><p>For all operational matters, contact your Account Manager first. For urgent field incidents outside business hours, use the 24/7 emergency line provided in your Welcome Pack and in the <strong>Emergency Contacts</strong> section of this documentation.</p></div>
+    <h2 id="Response Times">Response Times</h2>
+    <table>
+      <tr><th>Query type</th><th>Response time</th></tr>
+      <tr><td>New Service Order confirmation</td><td>Within 4 business hours</td></tr>
+      <tr><td>Deployment status update</td><td>Within 2 business hours</td></tr>
+      <tr><td>Document request</td><td>Within 1 business day</td></tr>
+      <tr><td>Billing query</td><td>Within 2 business days</td></tr>
+      <tr><td>Urgent operational issue</td><td>Immediate — use emergency line</td></tr>
+    </table>
+    <h2 id="Escalation">Escalation</h2>
+    <p>If you are unable to reach your Account Manager or require urgent escalation, contact the GAC operations team directly:</p>
+    <ul>
+      <li>Email: <a href="mailto:rrhh@gomesaiara.com">rrhh@gomesaiara.com</a></li>
+      <li>Client portal: <a href="https://accounts.gomesaiara.com" target="_blank">accounts.gomesaiara.com</a></li>
+    </ul>`
+},
+
+'first-deployment': {
+  title: 'First Deployment Checklist',
+  section: 'Getting Started',
+  anchors: ['Before You Start','Information Required','Timeline','Go Live'],
+  prev: {id:'account-manager', label:'Your Account Manager'},
+  next: {id:'services-overview', label:'Service Overview'},
+  content: `
+    <h1>First Deployment Checklist</h1>
+    <p>This checklist covers everything required to activate your first GAC deployment. Follow these steps in sequence to ensure a smooth, on-time arrival for your specialist.</p>
+    <h2 id="Before You Start">Before You Start</h2>
+    <ul>
+      <li>Master Services Agreement (MSA) signed and countersigned by GAC</li>
+      <li>Client account active at <a href="https://accounts.gomesaiara.com" target="_blank">accounts.gomesaiara.com</a></li>
+      <li>Account Manager assigned and introduction call completed</li>
+      <li>Billing details and payment terms confirmed</li>
+    </ul>
+    <h2 id="Information Required">Information Required</h2>
+    <p>For each professional being deployed, GAC requires the following information at least <strong>5 business days before arrival</strong>:</p>
+    <table>
+      <tr><th>Field</th><th>Required for</th></tr>
+      <tr><td>Full name (as on passport)</td><td>All services</td></tr>
+      <tr><td>Passport number &amp; expiry date</td><td>All services</td></tr>
+      <tr><td>Nationality</td><td>All services</td></tr>
+      <tr><td>Arrival flight details</td><td>All services</td></tr>
+      <tr><td>Departure date (estimated)</td><td>All services</td></tr>
+      <tr><td>Worksite / employer in Angola</td><td>Work visa processing</td></tr>
+      <tr><td>Job title and role description</td><td>Work permit</td></tr>
+      <tr><td>Accommodation preference</td><td>If using GAC housing</td></tr>
+    </table>
+    <h2 id="Timeline">Timeline</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Submit Service Order — T-7 days</div><div class="step-desc">Send the Service Order to your Account Manager with all required professional information.</div></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Visa &amp; documentation processing — T-7 to T-2</div><div class="step-desc">GAC's Compliance team submits the visa application to SME and processes all supporting documents.</div></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Arrival confirmation — T-1</div><div class="step-desc">GAC confirms all logistics: driver assigned, Senior Concierge briefed, accommodation confirmed, Welcome Pack ready.</div></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Arrival day — Day 0</div><div class="step-desc">Your specialist lands. GAC Senior Concierge receives them at the airport, delivers the Welcome Pack and transfers them to their destination.</div></div></div>
+    </div>
+    <h2 id="Go Live">Go Live</h2>
+    <p>Once your specialist has arrived and the Welcome Pack has been delivered, your deployment is active. From this point, the GAC Control Centre monitors the rotation 24/7. You can track deployment status at any time through your client portal.</p>
+    <div class="callout"><div class="callout-label">First time?</div><p>Your Account Manager will walk you through the first Service Order personally. Do not hesitate to ask questions at any stage — we are here to make the process straightforward.</p></div>`
+},
+
+'services-overview': {
+  title: 'Service Overview',
+  section: 'Our Services',
+  anchors: ['The Four Services','Choosing the Right Service','CORE Ensemble'],
+  prev: {id:'first-deployment', label:'First Deployment Checklist'},
+  next: {id:'gac-technical', label:'GAC Technical'},
+  content: `
+    <h1>Service Overview</h1>
+    <p>GAC operates four service lines designed to cover every type of technical and executive deployment in Angola — from 72-hour emergency mobilisations to multi-year executive placements.</p>
+    <h2 id="The Four Services">The Four Services</h2>
+    <div class="svc-card"><div class="svc-header"><div class="svc-name">GAC Technical</div><div class="svc-price">€3,800 / deployment</div></div><div class="svc-desc">Emergency deployment for technical specialists. 72-hour mobilisation. Covers arrival, transfers, documentation and accommodation for short-term urgent needs.</div></div>
+    <div class="svc-card"><div class="svc-header"><div class="svc-name">GAC Lead</div><div class="svc-price">€3,600 / month</div></div><div class="svc-desc">Managed deployment for specialists on 1 to 6-month rotations. Full operational support throughout the rotation including monitoring, logistics and permit management.</div></div>
+    <div class="svc-card"><div class="svc-header"><div class="svc-name">GAC Executive</div><div class="svc-price">€4,900 / month</div></div><div class="svc-desc">Premium service for senior executives and C-level professionals on 6+ month placements. Dedicated concierge, executive accommodation and priority CCG support.</div></div>
+    <div class="svc-card"><div class="svc-header"><div class="svc-name">GAC Unit</div><div class="svc-price">€2,100 – €4,100 / person</div></div><div class="svc-desc">Managed deployment for teams of 5 to 50 specialists on 3-month to 2-year contracts. Includes fleet management, group accommodation and dedicated Field Operations Coordinator.</div></div>
+    <h2 id="Choosing the Right Service">Choosing the Right Service</h2>
+    <table>
+      <tr><th>Need</th><th>Service</th></tr>
+      <tr><td>Urgent deployment in under 72 hours</td><td>GAC Technical</td></tr>
+      <tr><td>1–6 month technical rotation</td><td>GAC Lead</td></tr>
+      <tr><td>Senior executive, 6+ months</td><td>GAC Executive</td></tr>
+      <tr><td>Team of 5 or more specialists</td><td>GAC Unit</td></tr>
+      <tr><td>Ongoing, high-volume deployments</td><td>CORE Ensemble</td></tr>
+    </table>
+    <h2 id="CORE Ensemble">CORE Ensemble</h2>
+    <p>For clients with recurring deployment needs, GAC offers <strong>CORE Ensemble</strong> contracts — long-term framework agreements that cover a defined volume of deployments per month at fixed pricing. See the <strong>CORE Ensemble</strong> section for full details.</p>`
+},
+
+'gac-technical': {
+  title: 'GAC Technical',
+  section: 'Our Services',
+  anchors: ['What Is GAC Technical','What Is Included','How to Activate','Pricing'],
+  prev: {id:'services-overview', label:'Service Overview'},
+  next: {id:'gac-lead', label:'GAC Lead'},
+  content: `
+    <h1>GAC Technical</h1>
+    <div class="badge badge-amber">Emergency Service</div>
+    <p>GAC Technical is GAC's emergency deployment service for technical specialists who need to be operational in Angola within 72 hours. It covers the complete arrival, transfer and initial setup process for short-term, urgent deployments.</p>
+    <h2 id="What Is GAC Technical">What Is GAC Technical</h2>
+    <p>GAC Technical is designed for situations where a specialist is needed at a worksite urgently and there is no time for the standard onboarding process. GAC mobilises faster by running compliance and logistics simultaneously rather than sequentially.</p>
+    <div class="callout warn"><div class="callout-label">Important</div><p>Even under emergency conditions, all professionals must have a valid passport and an Angola entry visa. GAC can process a business entry visa in 48–72 hours for most nationalities. Work visas are processed in parallel and regularised after arrival.</p></div>
+    <h2 id="What Is Included">What Is Included</h2>
+    <ul>
+      <li>Airport meet &amp; greet by GAC Senior Concierge</li>
+      <li>Transfer to accommodation or worksite in a tracked GAC vehicle</li>
+      <li>GAC Welcome Pack — local briefing, SIM card, emergency contacts, security manual</li>
+      <li>Business visa support (processing in parallel)</li>
+      <li>Accommodation booking (if required)</li>
+      <li>CCG monitoring for the first 72 hours of deployment</li>
+      <li>24/7 emergency line active from moment of arrival</li>
+    </ul>
+    <h2 id="How to Activate">How to Activate</h2>
+    <ol>
+      <li>Contact your Account Manager immediately with professional details</li>
+      <li>GAC confirms availability and activates the emergency protocol</li>
+      <li>Compliance team begins visa and documentation processing</li>
+      <li>Logistics team assigns Senior Concierge and driver</li>
+      <li>GAC confirms readiness 4 hours before arrival</li>
+    </ol>
+    <h2 id="Pricing">Pricing</h2>
+    <table>
+      <tr><th>Component</th><th>Price</th></tr>
+      <tr><td>GAC Technical — base service</td><td>€3,800 per deployment</td></tr>
+      <tr><td>Accommodation (if required)</td><td>At cost + 15% management fee</td></tr>
+      <tr><td>Additional days beyond initial period</td><td>By agreement with Account Manager</td></tr>
+    </table>`
+},
+
+'gac-lead': {
+  title: 'GAC Lead',
+  section: 'Our Services',
+  anchors: ['What Is GAC Lead','What Is Included','Duration & Renewals','Pricing'],
+  prev: {id:'gac-technical', label:'GAC Technical'},
+  next: {id:'gac-executive', label:'GAC Executive'},
+  content: `
+    <h1>GAC Lead</h1>
+    <div class="badge badge-blue">Standard Rotation</div>
+    <p>GAC Lead is the standard GAC service for technical specialists deployed on rotations of 1 to 6 months. It covers the full deployment lifecycle from pre-arrival documentation to departure, with continuous CCG monitoring throughout the rotation.</p>
+    <h2 id="What Is GAC Lead">What Is GAC Lead</h2>
+    <p>GAC Lead is designed for the typical O&amp;G and infrastructure rotation — a specialist deployed for a defined period, with a clear start and end date. GAC manages everything before, during and after the rotation.</p>
+    <h2 id="What Is Included">What Is Included</h2>
+    <ul>
+      <li>Full pre-arrival compliance — work visa, Ministry of Labour permit, SME registration</li>
+      <li>Airport meet &amp; greet and transfer on arrival</li>
+      <li>GAC Welcome Pack with full local briefing</li>
+      <li>Accommodation management (if required)</li>
+      <li>24/7 CCG monitoring throughout the rotation</li>
+      <li>Permit renewals and documentation updates during the rotation</li>
+      <li>Departure logistics — transfer to airport, documentation closure</li>
+      <li>End-of-rotation report delivered to client</li>
+    </ul>
+    <h2 id="Duration & Renewals">Duration &amp; Renewals</h2>
+    <p>GAC Lead covers rotations from 1 to 6 months. Extensions are managed by your Account Manager with a minimum of <strong>10 business days notice</strong> to allow permit and visa renewals to be processed without gaps in coverage.</p>
+    <h2 id="Pricing">Pricing</h2>
+    <table>
+      <tr><th>Component</th><th>Price</th></tr>
+      <tr><td>GAC Lead — monthly service fee</td><td>€3,600 per month</td></tr>
+      <tr><td>Reimbursable costs (accommodation, transport, etc.)</td><td>At cost + 15% management fee</td></tr>
+      <tr><td>Visa and permit fees</td><td>At cost (no markup)</td></tr>
+    </table>`
+},
+
+'gac-executive': {
+  title: 'GAC Executive',
+  section: 'Our Services',
+  anchors: ['What Is GAC Executive','What Is Included','Pricing'],
+  prev: {id:'gac-lead', label:'GAC Lead'},
+  next: {id:'gac-unit', label:'GAC Unit'},
+  content: `
+    <h1>GAC Executive</h1>
+    <div class="badge badge-blue">Premium Service</div>
+    <p>GAC Executive is GAC's premium service for senior executives, C-level professionals and high-profile individuals deployed in Angola for 6 months or more. It provides a dedicated, discreet and elevated service standard throughout the placement.</p>
+    <h2 id="What Is GAC Executive">What Is GAC Executive</h2>
+    <p>Executive placements require a different standard of care — from the level of accommodation to the discretion of the concierge team and the immediacy of the CCG response. GAC Executive is built around that standard.</p>
+    <h2 id="What Is Included">What Is Included</h2>
+    <ul>
+      <li>Full pre-arrival compliance and documentation</li>
+      <li>Priority airport reception with dedicated Senior Concierge</li>
+      <li>Premium accommodation sourcing and management</li>
+      <li>Dedicated driver assigned for the duration of the placement</li>
+      <li>Priority CCG response — direct line to Control Centre supervisor</li>
+      <li>Weekly status reports to client</li>
+      <li>Medical liaison and evacuation coordination if required</li>
+      <li>Add-on services available on request</li>
+    </ul>
+    <h2 id="Pricing">Pricing</h2>
+    <table>
+      <tr><th>Component</th><th>Price</th></tr>
+      <tr><td>GAC Executive — monthly service fee</td><td>€4,900 per month</td></tr>
+      <tr><td>Reimbursable costs</td><td>At cost + 15% management fee</td></tr>
+    </table>`
+},
+
+'gac-unit': {
+  title: 'GAC Unit',
+  section: 'Our Services',
+  anchors: ['What Is GAC Unit','Team Deployment','Pricing'],
+  prev: {id:'gac-executive', label:'GAC Executive'},
+  next: {id:'add-ons', label:'Add-on Services'},
+  content: `
+    <h1>GAC Unit</h1>
+    <div class="badge badge-green">Team Deployment</div>
+    <p>GAC Unit is designed for clients deploying teams of 5 to 50 specialists on contracts of 3 months to 2 years. It covers the full team deployment lifecycle with dedicated fleet management, group accommodation and a Field Operations Coordinator.</p>
+    <h2 id="What Is GAC Unit">What Is GAC Unit</h2>
+    <p>Large team deployments require coordination at a different scale — multiple simultaneous arrivals, group accommodation management, a dedicated fleet and a single operational coordinator on the ground. GAC Unit provides all of this under one service agreement.</p>
+    <h2 id="Team Deployment">Team Deployment</h2>
+    <ul>
+      <li>Staggered or simultaneous arrival management</li>
+      <li>Dedicated fleet of vehicles scaled to team size</li>
+      <li>Group accommodation in vetted GAC-managed properties</li>
+      <li>Dedicated Field Operations Coordinator on the ground</li>
+      <li>CCG monitoring for all team members in parallel</li>
+      <li>Group compliance management — all visas and permits coordinated centrally</li>
+      <li>Regular reporting to client project management</li>
+    </ul>
+    <h2 id="Pricing">Pricing</h2>
+    <table>
+      <tr><th>Team size</th><th>Price per person per month</th></tr>
+      <tr><td>5 – 15 specialists</td><td>€4,100</td></tr>
+      <tr><td>16 – 30 specialists</td><td>€3,200</td></tr>
+      <tr><td>31 – 50 specialists</td><td>€2,100</td></tr>
+    </table>
+    <p>All pricing is subject to the terms of your Master Services Agreement. Contact your Account Manager for a customised quote for your team deployment.</p>`
+},
+
+'add-ons': {
+  title: 'Add-on Services',
+  section: 'Our Services',
+  anchors: ['Available Add-ons','How to Request'],
+  prev: {id:'gac-unit', label:'GAC Unit'},
+  next: {id:'core-ensemble', label:'CORE Ensemble'},
+  content: `
+    <h1>Add-on Services</h1>
+    <p>All GAC service lines can be extended with add-on services to cover specific needs that go beyond the standard deployment package.</p>
+    <h2 id="Available Add-ons">Available Add-ons</h2>
+    <table>
+      <tr><th>Add-on</th><th>Description</th></tr>
+      <tr><td><strong>International Medical Insurance</strong></td><td>Full international medical coverage including evacuation, for professionals without employer-provided insurance</td></tr>
+      <tr><td><strong>Medical Evacuation (Medevac)</strong></td><td>Emergency evacuation coordination via Medilink International to the nearest appropriate medical facility</td></tr>
+      <tr><td><strong>Security Escort</strong></td><td>Trained G4S security escort for high-risk zones, remote installations or Cabinda operations</td></tr>
+      <tr><td><strong>Interpreter / Translator</strong></td><td>Certified interpreter in Portuguese, English, French or Lingala for field or executive use</td></tr>
+      <tr><td><strong>Inter-provincial Transport</strong></td><td>Managed transport for deployments outside Luanda — Soyo, Lobito, Lubango, Malanje</td></tr>
+      <tr><td><strong>Welcome Kit Upgrade</strong></td><td>Enhanced welcome pack with local currency, premium SIM, executive briefing document and dedicated concierge contact</td></tr>
+      <tr><td><strong>Accommodation Upgrade</strong></td><td>Premium villa or serviced apartment in Talatona or Luanda Bay</td></tr>
+    </table>
+    <h2 id="How to Request">How to Request</h2>
+    <p>Add-ons can be requested at any point — before, during or after a deployment. Contact your Account Manager with the add-on required and the relevant professional's name. Add-ons are billed separately and appear on your monthly invoice as line items.</p>`
+},
+
+'core-ensemble': {
+  title: 'CORE Ensemble',
+  section: 'Our Services',
+  anchors: ['What Is CORE Ensemble','Contract Options','How to Engage'],
+  prev: {id:'add-ons', label:'Add-on Services'},
+  next: {id:'control-centre', label:'The Control Centre'},
+  content: `
+    <h1>CORE Ensemble</h1>
+    <div class="badge badge-blue">Framework Contract</div>
+    <p>CORE Ensemble is GAC's long-term framework contract for clients with recurring, high-volume deployment needs. It fixes a monthly deployment volume and price, simplifying planning and reducing the cost per deployment.</p>
+    <h2 id="What Is CORE Ensemble">What Is CORE Ensemble</h2>
+    <p>Rather than activating individual Service Orders for each deployment, CORE Ensemble clients operate under a master framework that pre-authorises a defined number of deployments per month. This eliminates per-deployment negotiation, speeds up activation and provides GAC with the certainty to pre-position resources in Angola.</p>
+    <h2 id="Contract Options">Contract Options</h2>
+    <table>
+      <tr><th>Contract</th><th>Duration</th><th>Volume</th><th>Payment</th></tr>
+      <tr><td><strong>CORE 1</strong></td><td>36 months</td><td>35 deployments / month</td><td>Monthly</td></tr>
+      <tr><td><strong>CORE 2</strong></td><td>24 months</td><td>30 deployments / month</td><td>Monthly</td></tr>
+      <tr><td><strong>CORE 3</strong></td><td>18 months</td><td>20 deployments / month</td><td>Quarterly</td></tr>
+    </table>
+    <div class="callout"><div class="callout-label">Pricing</div><p>CORE Ensemble pricing is negotiated directly with the GAC founding team and reflects the volume, duration and service mix. Contact <a href="mailto:rrhh@gomesaiara.com">rrhh@gomesaiara.com</a> to discuss a CORE Ensemble proposal.</p></div>
+    <h2 id="How to Engage">How to Engage</h2>
+    <ol>
+      <li>Request an introductory call with the GAC commercial team</li>
+      <li>GAC prepares a CORE Ensemble proposal based on your deployment volume and service requirements</li>
+      <li>Commercial terms are agreed and the CORE MSA is signed</li>
+      <li>Your team is onboarded and the framework is active within 5 business days of signing</li>
+    </ol>`
+},
+
+'control-centre': {
+  title: 'The Control Centre',
+  section: 'Operations',
+  anchors: ['What Is the CCG','What We Monitor','Incident Response','Contacting the CCG'],
+  prev: {id:'core-ensemble', label:'CORE Ensemble'},
+  next: {id:'your-deployment', label:'Your Deployment'},
+  content: `
+    <h1>The Control Centre</h1>
+    <p>The GAC Control Centre (CCG — Centro de Control GAC) is the operational backbone of every GAC deployment. It operates 24 hours a day, 7 days a week, monitoring all active deployments across Angola in real time.</p>
+    <h2 id="What Is the CCG">What Is the CCG</h2>
+    <p>The CCG is a dedicated operations room staffed by GAC Operations Controllers on rotating shifts. Every active GAC vehicle, driver and professional in Angola is visible to the CCG at all times via GPS telemetry and regular radio check-ins.</p>
+    <p>The CCG is the first point of contact for any operational incident — a vehicle breakdown, a delayed arrival, a security alert or a medical emergency. Controllers are trained to escalate and resolve incidents within defined timeframes.</p>
+    <h2 id="What We Monitor">What We Monitor</h2>
+    <ul>
+      <li>Real-time GPS position of all active GAC vehicles</li>
+      <li>Driver check-in and check-out at each waypoint</li>
+      <li>Estimated arrival vs. actual arrival for every transfer</li>
+      <li>Geofencing alerts — notification when a vehicle exits a defined zone</li>
+      <li>Active rotation status for all deployed professionals</li>
+      <li>Accommodation confirmation and nightly check-in</li>
+    </ul>
+    <h2 id="Incident Response">Incident Response</h2>
+    <table>
+      <tr><th>Incident type</th><th>CCG response time</th></tr>
+      <tr><td>Vehicle delay or breakdown</td><td>Immediate — substitute vehicle within 4 hours</td></tr>
+      <tr><td>Professional unreachable</td><td>Escalation within 15 minutes</td></tr>
+      <tr><td>Security alert</td><td>Immediate — G4S escort protocol activated</td></tr>
+      <tr><td>Medical emergency</td><td>Immediate — Medilink Medevac protocol activated</td></tr>
+    </table>
+    <h2 id="Contacting the CCG">Contacting the CCG</h2>
+    <p>As a client, you do not contact the CCG directly for routine matters — your Account Manager is your operational interface. However, in the event of an emergency involving your deployed personnel, the CCG emergency line is available to you 24/7. This number is provided in your Welcome Pack and in the <strong>Emergency Contacts</strong> section of this documentation.</p>`
+},
+
+'your-deployment': {
+  title: 'Your Deployment',
+  section: 'Operations',
+  anchors: ['Before Arrival','On Arrival','During the Rotation','Departure'],
+  prev: {id:'control-centre', label:'The Control Centre'},
+  next: {id:'welcome-pack', label:'Welcome Pack'},
+  content: `
+    <h1>Your Deployment</h1>
+    <p>This section describes what happens at each stage of a GAC deployment from your specialist's perspective — from the moment they land to the moment they depart.</p>
+    <h2 id="Before Arrival">Before Arrival</h2>
+    <p>GAC begins working on your deployment as soon as the Service Order is confirmed. In the days before arrival:</p>
+    <ul>
+      <li>Visa and work permit applications are submitted and tracked</li>
+      <li>Accommodation is booked and confirmed</li>
+      <li>A Senior Concierge is assigned and briefed on the arrival</li>
+      <li>A driver is assigned and the route is confirmed</li>
+      <li>The Welcome Pack is prepared with local SIM card and briefing materials</li>
+    </ul>
+    <h2 id="On Arrival">On Arrival</h2>
+    <p>Your specialist lands at Quatro de Fevereiro International Airport in Luanda (or at their designated arrival point). At this moment:</p>
+    <ol>
+      <li>The GAC Senior Concierge is waiting at arrivals with identification</li>
+      <li>Immigration assistance is provided if required</li>
+      <li>The Welcome Pack is delivered and explained</li>
+      <li>The specialist is transferred to their accommodation or worksite in a tracked GAC vehicle</li>
+      <li>The CCG receives confirmation of arrival</li>
+      <li>You receive an arrival notification from your Account Manager</li>
+    </ol>
+    <h2 id="During the Rotation">During the Rotation</h2>
+    <p>Throughout the rotation, the CCG monitors your specialist's operational status. Your Account Manager provides regular updates and is available for any queries. The Field Operations Specialist on the ground is available for day-to-day logistical support.</p>
+    <h2 id="Departure">Departure</h2>
+    <p>At the end of the rotation, GAC manages the departure:</p>
+    <ul>
+      <li>Departure transfer arranged — specialist collected from accommodation or worksite</li>
+      <li>Airport drop-off coordinated with flight time</li>
+      <li>Documentation file closed — permits cancelled where required</li>
+      <li>End-of-rotation report delivered to your Account Manager within 2 business days</li>
+    </ul>`
+},
+
+'welcome-pack': {
+  title: 'Welcome Pack',
+  section: 'Operations',
+  anchors: ['What Is the Welcome Pack','Contents','Local Information'],
+  prev: {id:'your-deployment', label:'Your Deployment'},
+  next: {id:'emergency', label:'Emergency Contacts'},
+  content: `
+    <h1>Welcome Pack</h1>
+    <p>Every professional deployed through GAC receives a Welcome Pack on arrival. The pack is designed to give your specialist everything they need to be operational and safe in Angola from the first hour.</p>
+    <h2 id="What Is the Welcome Pack">What Is the Welcome Pack</h2>
+    <p>The Welcome Pack is delivered by the GAC Senior Concierge at the airport or at the specialist's first accommodation. It is explained in person and a digital version is also sent to the professional's email.</p>
+    <h2 id="Contents">Contents</h2>
+    <ul>
+      <li><strong>Local SIM card</strong> — Unitel Angola, pre-loaded with data and airtime</li>
+      <li><strong>Emergency contacts card</strong> — CCG 24/7 line, Account Manager, medical emergency line</li>
+      <li><strong>Angola security briefing</strong> — zones, protocols, what to do in different scenarios</li>
+      <li><strong>Accommodation details</strong> — address, access codes, facilities, house rules</li>
+      <li><strong>Local logistics guide</strong> — transport protocols, how to request a driver, prohibited zones</li>
+      <li><strong>Expense card instructions</strong> — how to use the GAC prepaid card if applicable</li>
+      <li><strong>GAC contact directory</strong> — all relevant GAC team members and their roles</li>
+    </ul>
+    <h2 id="Local Information">Local Information</h2>
+    <p>The Welcome Pack includes specific local information for the deployment location — whether Luanda, Soyo, Lobito or another province. This includes recommended and restricted areas, local currency notes, medical facility locations and the nearest GAC-vetted accommodation options.</p>`
+},
+
+'emergency': {
+  title: 'Emergency Contacts',
+  section: 'Operations',
+  anchors: ['Primary Contacts','Medical Emergency','Security Incident','Vehicle Incident'],
+  prev: {id:'welcome-pack', label:'Welcome Pack'},
+  next: {id:'hsse', label:'HSSE Standards'},
+  content: `
+    <h1>Emergency Contacts</h1>
+    <div class="callout warn"><div class="callout-label">Emergency</div><p>In any life-threatening situation, call Angolan emergency services first: <strong>Police 113 · Fire 115 · Medical 112</strong>. Then contact the GAC CCG emergency line immediately.</p></div>
+    <h2 id="Primary Contacts">Primary Contacts</h2>
+    <table>
+      <tr><th>Contact</th><th>Available</th><th>How to reach</th></tr>
+      <tr><td><strong>GAC CCG — 24/7 Emergency Line</strong></td><td>24/7</td><td>Provided in Welcome Pack and client portal</td></tr>
+      <tr><td><strong>Your Account Manager</strong></td><td>Business hours + urgent</td><td>Direct number provided on account activation</td></tr>
+      <tr><td><strong>GAC Operations — Email</strong></td><td>24/7 monitoring</td><td><a href="mailto:rrhh@gomesaiara.com">rrhh@gomesaiara.com</a></td></tr>
+    </table>
+    <h2 id="Medical Emergency">Medical Emergency</h2>
+    <ol>
+      <li>Call Angolan medical emergency line: <strong>112</strong></li>
+      <li>Call GAC CCG emergency line immediately</li>
+      <li>CCG activates the Medilink International Medevac protocol if required</li>
+      <li>GAC coordinates with Clínica Girassol (Luanda) or nearest appropriate facility</li>
+      <li>Your Account Manager is notified immediately and coordinates with your company</li>
+    </ol>
+    <h2 id="Security Incident">Security Incident</h2>
+    <ol>
+      <li>Move to a secure location immediately</li>
+      <li>Call GAC CCG emergency line</li>
+      <li>CCG activates G4S security escort protocol if required</li>
+      <li>Do not engage with any individual threatening you — prioritise personal safety</li>
+    </ol>
+    <h2 id="Vehicle Incident">Vehicle Incident</h2>
+    <ol>
+      <li>Ensure all occupants are safe — call 112 if injuries</li>
+      <li>Call GAC CCG emergency line</li>
+      <li>CCG dispatches a substitute vehicle — target arrival within 4 hours</li>
+      <li>Driver files an incident report with CCG immediately</li>
+    </ol>`
+},
+
+'hsse': {
+  title: 'HSSE Standards',
+  section: 'Legal & Compliance',
+  anchors: ['GAC HSSE Framework','Life-Saving Rules','HSSE Reporting'],
+  prev: {id:'emergency', label:'Emergency Contacts'},
+  next: {id:'anti-bribery', label:'Anti-Bribery Policy'},
+  content: `
+    <h1>HSSE Standards</h1>
+    <p>GAC operates under a comprehensive Health, Safety, Security and Environment (HSSE) framework aligned with international Oil &amp; Gas industry standards, including IOGP Life-Saving Rules.</p>
+    <h2 id="GAC HSSE Framework">GAC HSSE Framework</h2>
+    <p>The GAC HSSE framework applies to all GAC operations, all GAC vehicles and all personnel operating under a GAC deployment — including subcontractors and fleet partners. It is not optional.</p>
+    <ul>
+      <li>All GAC drivers are certified in defensive driving and first aid</li>
+      <li>All vehicles undergo daily pre-departure safety checks (Zona Verde protocol)</li>
+      <li>All routes are pre-surveyed and geofenced in the CCG system</li>
+      <li>All incidents — including near misses — are recorded and reported within 24 hours</li>
+      <li>Zero tolerance for alcohol and drug use across all GAC operations</li>
+    </ul>
+    <h2 id="Life-Saving Rules">Life-Saving Rules</h2>
+    <p>GAC has adopted the IOGP Life-Saving Rules as non-negotiable standards for all field operations:</p>
+    <ul>
+      <li>Always wear a seatbelt in any GAC vehicle</li>
+      <li>No mobile phone use while the vehicle is in motion</li>
+      <li>No alcohol before or during any operational activity</li>
+      <li>Report any safety concern to the GAC CCG immediately</li>
+      <li>Do not enter a restricted or geofenced zone without CCG authorisation</li>
+    </ul>
+    <h2 id="HSSE Reporting">HSSE Reporting</h2>
+    <p>All HSSE incidents, near misses or observations must be reported to the GAC CCG within 4 hours of occurrence. Your Account Manager will provide you with the incident report form. GAC investigates all incidents and shares findings with the client within 5 business days.</p>`
+},
+
+'anti-bribery': {
+  title: 'Anti-Bribery Policy',
+  section: 'Legal & Compliance',
+  anchors: ['Zero Tolerance','FCPA & UK Bribery Act','What This Means for You'],
+  prev: {id:'hsse', label:'HSSE Standards'},
+  next: {id:'data-protection', label:'Data Protection'},
+  content: `
+    <h1>Anti-Bribery Policy</h1>
+    <p>GAC operates under a strict zero-tolerance anti-bribery and anti-corruption policy, aligned with the US Foreign Corrupt Practices Act (FCPA), the UK Bribery Act 2010 and ISO 37001 Anti-Bribery Management System standards.</p>
+    <h2 id="Zero Tolerance">Zero Tolerance</h2>
+    <p>GAC does not pay, offer, authorise or accept bribes, facilitation payments or improper gifts in any form, to or from any individual, company or government official — in Angola or anywhere else.</p>
+    <p>Any GAC employee, driver or subcontractor who violates this policy is subject to immediate termination and referral to the relevant authorities.</p>
+    <h2 id="FCPA & UK Bribery Act">FCPA &amp; UK Bribery Act</h2>
+    <p>Because GAC serves clients that include US and UK-listed companies, our operations are designed to be fully compliant with both the FCPA and the UK Bribery Act. This means:</p>
+    <ul>
+      <li>No facilitation payments at roadblocks, checkpoints or port entries — ever</li>
+      <li>All payments to government officials (visa fees, permit fees) are official, receipted and documented</li>
+      <li>All subcontractors and fleet partners are subject to GAC anti-bribery standards</li>
+      <li>All GAC staff complete anti-bribery training before deployment</li>
+    </ul>
+    <h2 id="What This Means for You">What This Means for You</h2>
+    <p>As a GAC client, you can be confident that no payment made through GAC — to visa authorities, port officials, accommodation providers or any other party — involves a bribe or facilitation payment. All payments are documented and available for audit.</p>
+    <p>If you have any concern about a payment or action taken by GAC on your behalf, contact your Account Manager or email <a href="mailto:rrhh@gomesaiara.com">rrhh@gomesaiara.com</a> directly.</p>`
+},
+
+'data-protection': {
+  title: 'Data Protection',
+  section: 'Legal & Compliance',
+  anchors: ['What Data We Hold','How We Use It','Your Rights','Data Security'],
+  prev: {id:'anti-bribery', label:'Anti-Bribery Policy'},
+  next: {id:'payment-terms', label:'Payment Terms'},
+  content: `
+    <h1>Data Protection &amp; Confidentiality</h1>
+    <p>GAC processes personal data about the professionals you deploy in Angola. This section explains what data we hold, how we use it and how we protect it.</p>
+    <h2 id="What Data We Hold">What Data We Hold</h2>
+    <p>For each deployed professional, GAC holds:</p>
+    <ul>
+      <li>Identity data — name, nationality, passport number and expiry</li>
+      <li>Contact data — email, phone number</li>
+      <li>Location data — GPS tracking during active deployments (anonymised after rotation closure)</li>
+      <li>Health data — emergency medical information if provided (held under strict access controls)</li>
+      <li>Document data — copies of visas, permits and work authorisations</li>
+    </ul>
+    <h2 id="How We Use It">How We Use It</h2>
+    <p>All personal data is used exclusively for the purposes of managing the deployment — visa processing, transport coordination, CCG monitoring and documentation. We do not share personal data with any third party outside the operational chain unless required by Angolan law.</p>
+    <h2 id="Your Rights">Your Rights</h2>
+    <p>You and the professionals you deploy have the right to request access to the data GAC holds about them. To submit a data access request, contact <a href="mailto:rrhh@gomesaiara.com">rrhh@gomesaiara.com</a>. GAC will respond within 15 business days.</p>
+    <h2 id="Data Security">Data Security</h2>
+    <p>All GAC systems — including the client portal at accounts.gomesaiara.com — are hosted on private infrastructure with access controls, encrypted connections (HTTPS) and regular security reviews. Personnel data is classified as confidential and access is restricted to the team members directly involved in the deployment.</p>`
+},
+
+'payment-terms': {
+  title: 'Payment Terms',
+  section: 'Billing & Payments',
+  anchors: ['Standard Terms','CORE Ensemble Terms','Late Payment'],
+  prev: {id:'data-protection', label:'Data Protection'},
+  next: {id:'reimbursables', label:'Reimbursables & Fees'},
+  content: `
+    <h1>Payment Terms</h1>
+    <p>GAC invoices are issued monthly, per deployment or per agreed billing cycle depending on your service agreement. Payment terms are set out in your Master Services Agreement (MSA).</p>
+    <h2 id="Standard Terms">Standard Terms</h2>
+    <table>
+      <tr><th>Item</th><th>Terms</th></tr>
+      <tr><td>Service fee (Technical, Lead, Executive, Unit)</td><td>Net 30 days from invoice date</td></tr>
+      <tr><td>Reimbursable costs</td><td>Net 30 days from invoice date</td></tr>
+      <tr><td>CORE Ensemble — monthly</td><td>Net 15 days from invoice date</td></tr>
+      <tr><td>CORE Ensemble — quarterly (CORE 3)</td><td>Due at start of each quarter</td></tr>
+    </table>
+    <h2 id="CORE Ensemble Terms">CORE Ensemble Terms</h2>
+    <p>CORE Ensemble clients receive a single monthly invoice covering all deployments in the billing period, itemised by professional and service type. Payment is due within 15 days. A payment schedule is included in your CORE MSA.</p>
+    <h2 id="Late Payment">Late Payment</h2>
+    <p>Invoices unpaid after the due date may incur a late payment charge as specified in your MSA. GAC reserves the right to suspend new service activations for accounts with outstanding invoices beyond 30 days. To avoid disruption to your deployments, please contact your Account Manager immediately if a payment is delayed.</p>`
+},
+
+'reimbursables': {
+  title: 'Reimbursables & Fees',
+  section: 'Billing & Payments',
+  anchors: ['Reimbursable Costs','Management Fee','What Is Not Reimbursable'],
+  prev: {id:'payment-terms', label:'Payment Terms'},
+  next: {id:'invoicing', label:'Invoicing Process'},
+  content: `
+    <h1>Reimbursables &amp; Fees</h1>
+    <p>In addition to the GAC service fee, certain costs incurred on your behalf during a deployment are passed through to you as reimbursable costs. A management fee applies to all reimbursable costs.</p>
+    <h2 id="Reimbursable Costs">Reimbursable Costs</h2>
+    <p>Reimbursable costs are third-party costs that GAC pays on your behalf and recovers in the monthly invoice. Common reimbursables include:</p>
+    <ul>
+      <li>Accommodation costs — hotels, villas, serviced apartments</li>
+      <li>Inter-provincial transport — fuel, tolls, driver per diem for out-of-base routes</li>
+      <li>Visa and permit fees — official government fees, at cost with no markup</li>
+      <li>Medical expenses — if not covered by employer insurance</li>
+      <li>Add-on services — interpreter, security escort, welcome kit upgrade</li>
+    </ul>
+    <h2 id="Management Fee">Management Fee</h2>
+    <p>A <strong>15% management fee</strong> is applied to all reimbursable costs (excluding official government fees, which are passed through at cost with no markup). This fee covers GAC's coordination, procurement and oversight of the reimbursable services.</p>
+    <div class="callout"><div class="callout-label">Example</div><p>If accommodation for a specialist costs €1,200/month, GAC invoices €1,200 + 15% = <strong>€1,380</strong>.</p></div>
+    <h2 id="What Is Not Reimbursable">What Is Not Reimbursable</h2>
+    <ul>
+      <li>Personal expenses of the deployed professional (personal meals, entertainment)</li>
+      <li>Costs arising from errors or omissions by the client (e.g., incorrect travel documents)</li>
+      <li>Costs not pre-authorised by the Account Manager</li>
+    </ul>`
+},
+
+'invoicing': {
+  title: 'Invoicing Process',
+  section: 'Billing & Payments',
+  anchors: ['Invoice Schedule','Invoice Contents','How to Pay','Disputes'],
+  prev: {id:'reimbursables', label:'Reimbursables & Fees'},
+  content: `
+    <h1>Invoicing Process</h1>
+    <p>GAC issues invoices monthly. All invoices are available in your client portal at <a href="https://accounts.gomesaiara.com" target="_blank">accounts.gomesaiara.com</a> and are sent by email to your designated billing contact.</p>
+    <h2 id="Invoice Schedule">Invoice Schedule</h2>
+    <table>
+      <tr><th>Billing cycle</th><th>Invoice issued</th><th>Payment due</th></tr>
+      <tr><td>Monthly (standard)</td><td>1st of each month</td><td>30 days from issue</td></tr>
+      <tr><td>CORE Ensemble monthly</td><td>1st of each month</td><td>15 days from issue</td></tr>
+      <tr><td>CORE Ensemble quarterly</td><td>Start of quarter</td><td>Due on receipt</td></tr>
+    </table>
+    <h2 id="Invoice Contents">Invoice Contents</h2>
+    <p>Each GAC invoice includes:</p>
+    <ul>
+      <li>Client name and billing address</li>
+      <li>Invoice number and date</li>
+      <li>Line items for each deployment — service fee + reimbursables itemised separately</li>
+      <li>Professional name and deployment period for each line item</li>
+      <li>Subtotal, management fees and total due</li>
+      <li>Bank transfer details for payment</li>
+    </ul>
+    <h2 id="How to Pay">How to Pay</h2>
+    <p>GAC accepts payment by bank transfer. Payment details are included on each invoice. Please reference the invoice number on your transfer to ensure correct allocation. GAC does not currently accept card payments.</p>
+    <h2 id="Disputes">Disputes</h2>
+    <p>If you believe an invoice contains an error, contact your Account Manager within <strong>10 days of the invoice date</strong>. GAC will review and respond within 5 business days. Undisputed amounts remain due on the original payment date even if a portion is under review.</p>
+    <div class="callout"><div class="callout-label">Contact</div><p>For all billing queries: <a href="mailto:rrhh@gomesaiara.com">rrhh@gomesaiara.com</a> · Reference your invoice number and company name.</p></div>`
+}
+
+};
+
+const NAV_ORDER = ['welcome','how-gac-works','client-area','account-manager','first-deployment','services-overview','gac-technical','gac-lead','gac-executive','gac-unit','add-ons','core-ensemble','control-centre','your-deployment','welcome-pack','emergency','hsse','anti-bribery','data-protection','payment-terms','reimbursables','invoicing'];
+
+let current = 'welcome';
+
+function nav(id) {
+  current = id;
+  const page = PAGES[id];
+  if (!page) return;
+
+  // Update content
+  let html = page.content;
+
+  // Page nav
+  html += '<div class="page-nav">';
+  if (page.prev) {
+    html += `<a class="pn-btn" onclick="nav('${page.prev.id}')"><span class="pn-label">← Previous</span><span class="pn-title">${page.prev.label}</span></a>`;
+  } else {
+    html += '<div></div>';
+  }
+  if (page.next) {
+    html += `<a class="pn-btn next" onclick="nav('${page.next.id}')"><span class="pn-label">Next →</span><span class="pn-title">${page.next.label}</span></a>`;
+  }
+  html += '</div>';
+
+  document.getElementById('content').innerHTML = html;
+  window.scrollTo(0, 0);
+
+  // Update sidebar active
+  document.querySelectorAll('.sb-link').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.sb-link').forEach(el => {
+    if (el.getAttribute('onclick') === `nav('${id}')`) el.classList.add('active');
+  });
+
+  // Update right sidebar anchors
+  const otpEl = document.getElementById('otpLinks');
+  if (page.anchors && page.anchors.length) {
+    otpEl.innerHTML = page.anchors.map(a =>
+      `<a class="otp-link" onclick="scrollToAnchor('${a}')">${a}</a>`
+    ).join('');
+  } else {
+    otpEl.innerHTML = '';
+  }
+
+  // Update URL hash
+  window.location.hash = id;
+}
+
+function scrollToAnchor(anchor) {
+  const els = document.querySelectorAll('h2');
+  for (const el of els) {
+    if (el.getAttribute('id') === anchor || el.textContent.trim() === anchor) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+  }
+}
+
+// Init from hash
+const hash = window.location.hash.replace('#', '');
+nav(hash && PAGES[hash] ? hash : 'welcome');
+
+// Keyboard navigation
+document.addEventListener('keydown', e => {
+  const idx = NAV_ORDER.indexOf(current);
+  if (e.key === 'ArrowRight' && idx < NAV_ORDER.length - 1) nav(NAV_ORDER[idx + 1]);
+  if (e.key === 'ArrowLeft' && idx > 0) nav(NAV_ORDER[idx - 1]);
+});
+</script>
 </body>
 </html>
